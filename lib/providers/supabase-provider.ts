@@ -3,9 +3,9 @@ import type { IncomeDataProvider, IncomeRow } from "@/lib/types";
 
 async function getLatestSupabaseYear(): Promise<number | null> {
     const supabase = getSupabaseClient();
+    const table = (supabase as any).from("income_distribution");
 
-    const { data, error } = await supabase
-        .from("income_distribution")
+    const { data, error } = await table
         .select("year")
         .order("year", { ascending: false })
         .limit(1)
@@ -15,18 +15,18 @@ async function getLatestSupabaseYear(): Promise<number | null> {
         throw new Error(error.message);
     }
 
-    return data?.year ?? null;
+    return (data as { year?: number } | null)?.year ?? null;
 }
 
 export const supabaseProvider: IncomeDataProvider = {
     async getDistribution(ageGroup) {
         const supabase = getSupabaseClient();
+        const table = (supabase as any).from("income_distribution");
         const latestYear = await getLatestSupabaseYear();
 
         if (latestYear === null) return [];
 
-        const { data, error } = await supabase
-            .from("income_distribution")
+        const { data, error } = await table
             .select("year, age_group, income_min, income_max, subscriber_count")
             .eq("year", latestYear)
             .eq("age_group", ageGroup)
@@ -36,13 +36,13 @@ export const supabaseProvider: IncomeDataProvider = {
             throw new Error(error.message);
         }
 
-        return (data ?? []) as IncomeRow[];
+        return ((data ?? []) as IncomeRow[]);
     },
 
     async getPercentile(ageGroup, income) {
         const supabase = getSupabaseClient();
 
-        const { data, error } = await supabase.rpc("calculate_percentile", {
+        const { data, error } = await (supabase as any).rpc("calculate_percentile", {
             target_age: ageGroup,
             my_income: income,
         });

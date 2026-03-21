@@ -184,8 +184,8 @@ export default function IncomeAnalyzer() {
                                     type="button"
                                     onClick={() => setAge(group)}
                                     className={`rounded-full px-4 py-2 text-sm font-medium transition ${age === group
-                                            ? "bg-blue-700 text-white"
-                                            : "border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700"
+                                        ? "bg-blue-700 text-white"
+                                        : "border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700"
                                         }`}
                                 >
                                     {group}
@@ -292,8 +292,8 @@ export default function IncomeAnalyzer() {
                                             tick={{ fontSize: 12 }}
                                         />
                                         <Tooltip
-                                            formatter={(value: number) => [
-                                                `${Number(value).toLocaleString("ko-KR")}명`,
+                                            formatter={(value) => [
+                                                `${Number(value ?? 0).toLocaleString("ko-KR")}명`,
                                                 "가입자 수",
                                             ]}
                                         />

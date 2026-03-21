@@ -3,7 +3,6 @@ import { getSupabaseClient } from "@/lib/supabase";
 import type { IncomeRow } from "@/lib/types";
 
 function parseIncomeRange(range: string) {
-    // 1) X이상~Y미만
     let match = range.match(/(\d+)이상~(\d+)미만/);
     if (match) {
         return {
@@ -12,7 +11,6 @@ function parseIncomeRange(range: string) {
         };
     }
 
-    // 2) X미만
     match = range.match(/(\d+)미만/);
     if (match) {
         return {
@@ -21,7 +19,6 @@ function parseIncomeRange(range: string) {
         };
     }
 
-    // 3) X이상
     match = range.match(/(\d+)이상/);
     if (match) {
         return {
@@ -60,7 +57,7 @@ export async function GET() {
             `&orgId=322` +
             `&tblId=DT_32202_B019_1`;
 
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: "no-store" });
         const data = await res.json();
 
         if (!Array.isArray(data)) {
@@ -94,11 +91,11 @@ export async function GET() {
             );
         }
 
-        const { error } = await supabase
-            .from("income_distribution")
-            .upsert(rows as any[], {
-                onConflict: "year,age_group,income_min,income_max",
-            });
+        const table = (supabase as any).from("income_distribution");
+
+        const { error } = await table.upsert(rows, {
+            onConflict: "year,age_group,income_min,income_max",
+        });
 
         if (error) {
             return NextResponse.json(
