@@ -43,11 +43,13 @@ export default function MethodologyPage() {
                             입력한 값이 특정 구간 안에 있으면, 해당 구간 내부에서는 소득이
                             균등하게 분포한다고 가정하고 선형 보간으로 위치를 추정합니다.
                         </p>
-                        <pre className="mt-4 overflow-x-auto rounded-2xl bg-slate-900 p-4 text-sm text-slate-100">
-                            {`percentile
-= (하위 구간 누적 인원 + 현재 구간 인원 × 구간 내 비율)
-  ÷ 전체 인원 × 100`}
-                        </pre>
+                        <div className="mt-4 rounded-2xl bg-slate-900 p-4 text-sm leading-7 text-slate-100 break-keep">
+                            <p className="font-mono text-base md:text-lg">percentile</p>
+                            <p className="mt-2">
+                                = (하위 구간 누적 인원 + 현재 구간 인원 × 구간 내 비율)
+                            </p>
+                            <p>÷ 전체 인원 × 100</p>
+                        </div>
                     </section>
 
                     <section className="rounded-2xl bg-amber-50 p-5">

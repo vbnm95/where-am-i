@@ -69,25 +69,37 @@ export default function RootLayout({
       >
         <div className="min-h-screen">
           <header className="border-b border-slate-200 bg-white/90 backdrop-blur">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-              <Link href="/" className="flex items-center gap-3">
-                <div className="rounded-2xl bg-blue-700 px-3 py-2 text-sm font-bold text-white">
-                  LIFEMETRIC
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">Where Am I</p>
-                  <p className="text-xs text-slate-500">
-                    Data-Based Income Report
-                  </p>
-                </div>
-              </Link>
+            <div className="mx-auto max-w-6xl px-6 py-4">
+              <div className="hidden items-center justify-between md:flex">
+                <Link href="/" className="flex items-center gap-3">
+                  <div className="rounded-2xl bg-blue-700 px-3 py-2 text-sm font-bold text-white">
+                    LIFEMETRIC
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">Where Am I</p>
+                    <p className="text-xs text-slate-500">Data-Based Income Report</p>
+                  </div>
+                </Link>
 
-              <nav className="flex flex-wrap items-center gap-2">
+                <nav className="flex flex-wrap items-center gap-2">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+
+              <nav className="grid grid-cols-2 gap-x-4 gap-y-3 text-center md:hidden">
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                    className="rounded-xl px-3 py-2 text-base font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
                   >
                     {item.label}
                   </Link>

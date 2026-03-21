@@ -251,7 +251,7 @@ export default function IncomeAnalyzer() {
                                 {isTopBucket ? " 이내" : ""}
                             </h3>
                             <p className="mt-3 text-sm leading-6 text-slate-300">
-                                입력한 월 소득 {formatWon(analyzedIncome)}원 기준 결과입니다.
+                                입력한 월 소득 {formatWon(analyzedIncome)} 기준 결과입니다.
                             </p>
 
                             {isTopBucket && (
