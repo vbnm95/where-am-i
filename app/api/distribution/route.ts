@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { getIncomeDataProvider } from "@/lib/data-source";
 
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
@@ -12,22 +12,19 @@ export async function GET(req: Request) {
         );
     }
 
-    const { data, error } = await supabase
-        .from("income_distribution")
-        .select("income_min, income_max, subscriber_count")
-        .eq("year", (await supabase
-            .from("income_distribution")
-            .select("year")
-            .order("year", { ascending: false })
-            .limit(1)
-            .single()).data?.year
-        )
-        .eq("age_group", age_group)
-        .order("income_min", { ascending: true });
+    try {
+        const provider = getIncomeDataProvider();
+        const data = await provider.getDistribution(age_group);
 
-    if (error) {
-        return NextResponse.json({ error }, { status: 500 });
+        return NextResponse.json(data);
+    } catch (error) {
+        console.error("Distribution API error:", error);
+
+        const message =
+            error instanceof Error
+                ? error.message
+                : "Failed to load distribution";
+
+        return NextResponse.json({ error: message }, { status: 500 });
     }
-
-    return NextResponse.json(data);
 }
