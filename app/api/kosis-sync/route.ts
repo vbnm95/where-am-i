@@ -94,9 +94,11 @@ export async function GET() {
             );
         }
 
-        const { error } = await supabase.from("income_distribution").upsert(rows, {
-            onConflict: "year,age_group,income_min,income_max",
-        });
+        const { error } = await supabase
+            .from("income_distribution")
+            .upsert(rows as any[], {
+                onConflict: "year,age_group,income_min,income_max",
+            });
 
         if (error) {
             return NextResponse.json(
