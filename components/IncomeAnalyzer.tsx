@@ -9,7 +9,7 @@ import {
     YAxis,
     CartesianGrid,
     Tooltip,
-    Cell,
+    Rectangle,
 } from "recharts";
 
 type IncomeRow = {
@@ -157,12 +157,24 @@ export default function IncomeAnalyzer() {
         }
     };
 
+    const renderBarShape = (props: any) => {
+        const { payload } = props;
+
+        return (
+            <Rectangle
+                {...props}
+                fill={payload?.isMine ? "#1D4ED8" : "#BFDBFE"}
+                radius={[0, 8, 8, 0]}
+            />
+        );
+    };
+
     return (
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
             <div className="grid items-start gap-8 lg:grid-cols-[360px_minmax(0,1fr)]">
                 <div className="space-y-6">
                     <div>
-                        <div className="mb-2 inline-flex rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+                        <div className="mb-2 inline-flex rounded-full bg-[#EAF1FB] px-3 py-1 text-sm font-medium text-[#163A70]">
                             Income Position Analysis
                         </div>
                         <h2 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -297,14 +309,7 @@ export default function IncomeAnalyzer() {
                                                 "가입자 수",
                                             ]}
                                         />
-                                        <Bar dataKey="subscriber_count" radius={[0, 999, 999, 0]}>
-                                            {chartData.map((entry) => (
-                                                <Cell
-                                                    key={`${entry.label}-${entry.income_min}`}
-                                                    fill={entry.isMine ? "#2563eb" : "#93c5fd"}
-                                                />
-                                            ))}
-                                        </Bar>
+                                        <Bar dataKey="subscriber_count" shape={renderBarShape} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             </div>
